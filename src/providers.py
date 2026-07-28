@@ -1,30 +1,3 @@
-# src/providers.py
-"""
-Диспетчер нейросетей.
-
-Async-функция с сигнатурой:
-
-    async def ask_xxx(history: list[dict], api_key: str) -> str
-
-где history — это user.history, список вида:
-    [{"role": "user", "content": "..."}, {"role": "assistant", "content": "..."}, ...]
-
-и словарь-диспетчер PROVIDERS в конце файла.
-
-Использование (в handlers/chat.py):
-
-    from src.providers import PROVIDERS
-
-    key = user.get_key(user.current_provider)
-    answer = await PROVIDERS[user.current_provider](user.history, key)
-
-Новая нейронка = новая функция ask_xxx() + новая строка в PROVIDERS. Больше никуда лезть не нужно.
-
-Сейчас в диспетчере остался только Cerebras (Gemini и Groq убраны:
-Gemini режет по региону, Groq требует платёжку/недоступную регистрацию).
-SDK cerebras_cloud_sdk — синхронный, поэтому вызов обёрнут в asyncio.to_thread,
-чтобы не блокировать event loop aiogram.
-"""
 
 import asyncio
 
